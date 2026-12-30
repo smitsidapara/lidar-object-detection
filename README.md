@@ -1,5 +1,7 @@
 # LiDAR Object Detection
 
+[![tests](https://github.com/smitsidapara/lidar-object-detection/actions/workflows/tests.yml/badge.svg)](https://github.com/smitsidapara/lidar-object-detection/actions/workflows/tests.yml)
+
 Finds cars, people and cyclists in LiDAR scans with classic geometry in C++17, without machine learning, and shows them live in ROS 2.
 
 ![Demo: camera view above, LiDAR scan below, from raw points to boxes](docs/demo.gif)
@@ -7,6 +9,8 @@ Finds cars, people and cyclists in LiDAR scans with classic geometry in C++17, w
 [Full 36 s demo video](docs/demo.mp4), KITTI drive 0051 in real time. Box colours come from KITTI's labels. The detector itself does not name objects.
 
 ## Results
+
+**Up to 20 m away, it finds 77% of the labelled objects with a box that fits, up from 58% for a simple baseline.** One scan takes about 10-12 ms, and a new one arrives every 100 ms.
 
 Share of KITTI's hand-made labels that are found **with a box that fits** (overlap of at least 0.3, seen from above):
 
@@ -92,6 +96,12 @@ CAMERA=1 tools/download_drives.sh 0051
 ros2 run lidar_object_detection detect_drive $DRIVE outputs/final_0051.csv --save-groups outputs/groups_0051
 python3 tools/make_demo.py $DRIVE outputs/final_0051.csv outputs/groups_0051 docs/demo.mp4
 ```
+
+## Related projects
+
+- [monocular-adas-perception](https://github.com/smitsidapara/monocular-adas-perception): distance and time-to-collision from a single camera
+- [aeb-test-bench](https://github.com/smitsidapara/aeb-test-bench): tests emergency braking with the measured camera errors
+- [drive-video-search](https://github.com/smitsidapara/drive-video-search): finds moments in driving video by text, distance and time-to-collision
 
 ## Credits
 
