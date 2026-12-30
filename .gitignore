@@ -1,0 +1,9 @@
+CLAUDE.md
+.venv/
+__pycache__/
+build/
+install/
+log/
+data/
+outputs/*
+!outputs/.gitkeep

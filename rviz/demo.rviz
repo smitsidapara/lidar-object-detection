@@ -1,0 +1,43 @@
+Panels:
+  - Class: rviz_common/Displays
+    Name: Displays
+Visualization Manager:
+  Class: ""
+  Displays:
+    - Class: rviz_default_plugins/Grid
+      Name: Grid
+      Enabled: true
+      Cell Size: 10
+      Plane Cell Count: 16
+      Color: 80; 80; 80
+      Offset: {X: 0, Y: 0, Z: -1.73}
+    - Class: rviz_default_plugins/PointCloud2
+      Name: LiDAR
+      Enabled: true
+      Topic: {Value: /points, Depth: 1, Reliability Policy: Reliable}
+      Style: Points
+      Size (Pixels): 2
+      Color Transformer: AxisColor
+      Axis: Z
+      Autocompute Value Bounds: {Value: false, Min Value: -2, Max Value: 2}
+    - Class: rviz_default_plugins/MarkerArray
+      Name: Objects
+      Enabled: true
+      Topic: {Value: /objects, Depth: 1, Reliability Policy: Reliable}
+  Global Options:
+    Fixed Frame: velodyne
+    Background Color: 20; 22; 26
+    Frame Rate: 30
+  Tools:
+    - Class: rviz_default_plugins/MoveCamera
+  Views:
+    Current:
+      Class: rviz_default_plugins/Orbit
+      Name: Current View
+      Distance: 45
+      Pitch: 0.6
+      Yaw: 3.14
+      Focal Point: {X: 10, Y: 0, Z: 0}
+Window Geometry:
+  Width: 1280
+  Height: 800
